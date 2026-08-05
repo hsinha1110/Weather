@@ -24,9 +24,7 @@ const HomeScreen = () => {
   const [error, setError] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [humidity, setHumidity] = useState('');
-  const [speed, setSpeed] = useState('');
   const [date, setDate] = useState('');
-  // const [recentSearch, setRecentSearch] = useState<string[]>([]);
   const [forecast, setForeCast] = useState<any>(null);
   const [visibility, setVisibility] = useState('');
   const icon = weather?.weather?.[0]?.icon;
@@ -91,13 +89,6 @@ const HomeScreen = () => {
       setDate(`${formattedDate} | ${formattedTime}`);
       setHumidity(response.data.main.humidity);
       setVisibility(response.data.visibility);
-
-      // setRecentSearch(prev => {
-      //   const updated = prev.includes(response.data.name)
-      //     ? prev
-      //     : [response.data.name, ...prev];
-      //   return updated.slice(0, 5);
-      // });
     } catch (error: any) {
       setError(error.message);
     } finally {
@@ -199,14 +190,14 @@ const HomeScreen = () => {
             keyExtractor={item => item.time_epoch.toString()}
             renderItem={({ item }) => <ItemHourly item={item} />}
           />
-          <Text style={styles.sectionTitle}>Other Cities</Text>
-          <FlatList
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            data={otherCitiesWeather}
-            keyExtractor={item => item.location.name}
-            renderItem={({ item }) => <ItemCity item={item} />}
-          />
+            <Text style={styles.sectionTitle}>Other Cities</Text>
+            <FlatList
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                data={otherCitiesWeather}
+                keyExtractor={item => item.location.name}
+                renderItem={({ item }) => <ItemCity item={item} />}
+            />
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>
