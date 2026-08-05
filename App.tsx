@@ -18,6 +18,7 @@ const App = () => {
   const [error, setError] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [date, setDate] = useState('');
+  const [recentSearch, setRecentSearch] = useState<string[]>([]);
   const [forecast, setForeCast] = useState<any>(null);
   const icon = weather?.weather?.[0]?.icon;
   const otherCities = ['Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Chennai'];
@@ -51,21 +52,28 @@ const App = () => {
     );
   }
   const getTodayApi = async (selectedCity = city) => {
+    if (!selectedCity.trim()) return;
+
     try {
       setLoading(true);
-
-      if (!selectedCity.trim()) return;
-
       const response = await axios.get(
         `https://api.openweathermap.org/data/2.5/weather?q=${selectedCity}&appid=${API_KEY}&units=metric`,
       );
 
-      const date = new Date(response.data.dt * 1000);
+      const currentDate = new Date(response.data.dt * 1000);
 
       setWeather(response.data);
       setCityName(response.data.name);
       setTemp(response.data.main.temp);
-      setDate(date.toLocaleDateString());
+      setDate(currentDate.toLocaleDateString());
+
+      setRecentSearch(prev => {
+        const updated = prev.includes(response.data.name)
+          ? prev
+          : [response.data.name, ...prev];
+
+        return updated.slice(0, 5);
+      });
     } catch (error: any) {
       setError(error.message);
     } finally {
@@ -75,17 +83,13 @@ const App = () => {
 
   const getWeeklyData = async (selectedCity = city) => {
     try {
-      if (!selectedCity.trim()) {
-        return;
-      }
+      if (!selectedCity.trim()) return;
 
       const response = await axios.get(
         `https://api.weatherapi.com/v1/forecast.json?key=${WHEATHER_API_KEY}&q=${selectedCity}&days=7`,
       );
 
       const data = response.data;
-      console.log(forecast.forecast.forecastday[0].hour, '.....hourly');
-      console.log(data, '....open weather response');
       setForeCast(data);
     } catch (error) {
       if (error instanceof Error) {
@@ -138,6 +142,25 @@ const App = () => {
           }}
           placeholder="Search City ...."
           placeholderTextColor={'black'}
+        />
+        <FlatList
+          horizontal
+          data={recentSearch}
+          keyExtractor={item => item}
+          showsHorizontalScrollIndicator={false}
+          renderItem={({ item }) => (
+            <View
+              style={{
+                backgroundColor: '#E5E5E5',
+                paddingHorizontal: 15,
+                paddingVertical: 8,
+                borderRadius: 20,
+                marginRight: 10,
+              }}
+            >
+              <Text>{item}</Text>
+            </View>
+          )}
         />
         <Text>{cityName}</Text>
         <Text>{temp}°</Text>
