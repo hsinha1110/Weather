@@ -131,5 +131,3 @@ React Native Developer
 
 If you like this project, please consider giving it a ⭐ on GitHub.
 
-https://github.com/user-attachments/assets/c815b8b3-3b58-47d3-80f6-231cef7cf55d
-[](url)
