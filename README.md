@@ -1,5 +1,11 @@
 # 🌦️ Weather App
 
+## 📱 App Demo
+
+https://github.com/user-attachments/assets/c815b8b3-3b58-47d3-80f6-231cef7cf55d
+
+---
+
 A modern Weather App built with **React Native** that provides real-time weather information, hourly forecasts, and weather updates for multiple cities using Weather APIs.
 
 ---
@@ -131,3 +137,5 @@ React Native Developer
 
 If you like this project, please consider giving it a ⭐ on GitHub.
 
+https://github.com/user-attachments/assets/c815b8b3-3b58-47d3-80f6-231cef7cf55d
+[](url)
